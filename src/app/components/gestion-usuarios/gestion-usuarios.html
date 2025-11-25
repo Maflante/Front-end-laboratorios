@@ -1,0 +1,72 @@
+<div class="gestion-usuarios-container" *ngIf="isAdmin(); else noAccess">
+  <h2>Gestión de Usuarios</h2>
+
+  <!-- Agregar -->
+  <section class="add-section">
+    <h3>Agregar nuevo usuario</h3>
+    <div class="form-row">
+      <input type="text" [(ngModel)]="nuevoUsuario.username" placeholder="Username" />
+      <input type="password" [(ngModel)]="nuevoUsuario.password" placeholder="Contraseña" />
+
+      <!-- Select que devuelve directamente el objeto rol -->
+      <select [(ngModel)]="nuevoUsuario.rol">
+        <option *ngFor="let r of rolesDisponibles" [ngValue]="r">
+          {{ r.nombre }}
+        </option>
+      </select>
+
+      <button type="button" (click)="agregar()">Agregar</button>
+    </div>
+  </section>
+
+  <!-- Buscar -->
+  <section class="search-section">
+    <h3>Buscar por ID</h3>
+    <div class="form-row">
+      <input type="number" [(ngModel)]="buscarId" placeholder="ID de usuario" />
+      <button type="button" (click)="buscarPorId()">Buscar</button>
+      <button type="button" (click)="listar()">Listar todos</button>
+    </div>
+  </section>
+
+  <!-- Listado -->
+  <section class="list-section">
+    <h3>Usuarios</h3>
+    <ul>
+      <li *ngFor="let u of usuarios">
+        <div class="item">
+          <!-- mostramos username y rol.nombre -->
+          <span>{{ u.id }} - {{ u.username }} - {{ u.rol?.nombre }}</span>
+          <div class="actions">
+            <button type="button" (click)="prepararEdicion(u)">Editar</button>
+            <!-- 👇 usamos ! para asegurar que id no es undefined -->
+            <button type="button" (click)="eliminar(u.id!)">Eliminar</button>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Edición -->
+  <section class="edit-section" *ngIf="editarUsuarioModel">
+    <h3>Editar usuario #{{ editarUsuarioModel.id }}</h3>
+    <div class="form-row">
+      <input type="text" [(ngModel)]="editarUsuarioModel.username" placeholder="Username" />
+      <input type="password" [(ngModel)]="editarUsuarioModel.password" placeholder="Nueva contraseña (opcional)" />
+
+      <!-- Select que devuelve directamente el objeto rol -->
+      <select [(ngModel)]="editarUsuarioModel.rol">
+        <option *ngFor="let r of rolesDisponibles" [ngValue]="r">
+          {{ r.nombre }}
+        </option>
+      </select>
+
+      <button type="button" (click)="confirmarEdicion()">Guardar</button>
+      <button type="button" (click)="editarUsuarioModel = null">Cancelar</button>
+    </div>
+  </section>
+</div>
+
+<ng-template #noAccess>
+  <p class="no-access">Acceso denegado: solo administradores pueden gestionar usuarios.</p>
+</ng-template>

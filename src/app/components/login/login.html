@@ -1,0 +1,30 @@
+<div class="login-container">
+  <div class="login-box">
+    <h2>Iniciar sesión</h2>
+    <form (ngSubmit)="login()" #loginForm="ngForm">
+      <input
+        [(ngModel)]="username"
+        name="username"
+        placeholder="Usuario"
+        required
+        [class.invalid]="loginForm.submitted && !username"
+      />
+      <input
+        [(ngModel)]="password"
+        name="password"
+        type="password"
+        placeholder="Contraseña"
+        required
+        [class.invalid]="loginForm.submitted && !password"
+      />
+      <button type="submit">Ingresar</button>
+    </form>
+    <p class="error" *ngIf="loginForm.submitted && (!username || !password)">
+      Debes completar todos los campos.
+    </p>
+    <p class="register-link">
+      ¿No tienes cuenta? <a routerLink="/register">Regístrate aquí</a>
+    </p>
+  </div>
+</div>
+

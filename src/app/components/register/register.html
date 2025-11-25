@@ -1,0 +1,39 @@
+<div class="register-container">
+  <div class="register-box">
+    <h2>Registro</h2>
+    <form (ngSubmit)="register()" #registerForm="ngForm">
+      <input
+        [(ngModel)]="username"
+        name="username"
+        placeholder="Usuario"
+        required
+        [class.invalid]="registerForm.submitted && !username"
+      />
+      <input
+        [(ngModel)]="password"
+        name="password"
+        type="password"
+        placeholder="Contraseña"
+        required
+        [class.invalid]="registerForm.submitted && !password"
+      />
+    <select
+      [(ngModel)]="rolId"
+      name="rolId"
+      required
+      disabled>
+      <option [value]="2" selected>TRABAJADOR</option>
+    </select>
+
+      <button type="submit">Registrar</button>
+    </form>
+
+    <p class="error" *ngIf="registerForm.submitted && (!username || !password || !rolId)">
+      Debes completar todos los campos.
+    </p>
+
+    <p class="login-link">
+      ¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión aquí</a>
+    </p>
+  </div>
+</div>
