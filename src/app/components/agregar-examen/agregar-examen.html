@@ -1,0 +1,14 @@
+<div class="formulario">
+  <h2>Agregar Examen</h2>
+
+  <label for="nombre">Nombre:</label>
+  <input id="nombre" [(ngModel)]="nombre" placeholder="Ej: Hemograma" />
+
+  <label for="descripcion">Descripción:</label>
+  <textarea id="descripcion" [(ngModel)]="descripcion" placeholder="Ej: Análisis completo de sangre"></textarea>
+
+  <button type="button" (click)="guardar()">Guardar</button>
+
+  <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+</div>

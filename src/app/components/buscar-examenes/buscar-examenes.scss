@@ -1,0 +1,84 @@
+:host {
+  display: block;
+  height: 100vh;
+  width: 100vw;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #4e54c8, #8f94fb);
+}
+
+.buscar-examenes-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.buscar-examenes-box {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+
+  h2 {
+    margin-bottom: 1.5rem;
+    color: #333;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+
+    input {
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+
+      &.invalid {
+        border-color: red;
+      }
+
+      &:focus {
+        border-color: #4e54c8;
+        outline: none;
+      }
+    }
+
+    button {
+      padding: 0.75rem;
+      background-color: #4e54c8;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+
+      &:hover {
+        background-color: #3b40a4;
+      }
+    }
+  }
+
+  .error {
+    color: red;
+    margin-top: 0.5rem;
+  }
+
+  .resultado {
+    margin-top: 1.5rem;
+    text-align: left;
+
+    h3 {
+      margin-bottom: 0.5rem;
+      color: #4e54c8;
+    }
+
+    p {
+      margin: 0.25rem 0;
+    }
+  }
+}

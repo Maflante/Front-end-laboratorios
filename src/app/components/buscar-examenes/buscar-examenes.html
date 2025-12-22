@@ -1,0 +1,26 @@
+<div class="buscar-examenes-container">
+  <div class="buscar-examenes-box">
+    <h2>Buscar Examen</h2>
+
+    <form (ngSubmit)="buscar()" #buscarForm="ngForm">
+      <input
+        [(ngModel)]="examenId"
+        name="examenId"
+        type="number"
+        placeholder="Ingrese ID del examen"
+        required
+        [class.invalid]="buscarForm.submitted && !examenId"
+      />
+      <button type="submit">Buscar</button>
+    </form>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="resultado" *ngIf="examen">
+      <h3>Resultado</h3>
+      <p><strong>ID:</strong> {{ examen?.id }}</p>
+      <p><strong>Nombre:</strong> {{ examen?.nombre }}</p>
+      <p><strong>Descripción:</strong> {{ examen?.descripcion }}</p>
+    </div>
+  </div>
+</div>

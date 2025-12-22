@@ -30,13 +30,14 @@
       <div class="card">
         <h3>Buscar examen</h3>
         <p>Consulta exámenes disponibles en los laboratorios.</p>
-        <button>Buscar</button>
+        <button type="button" (click)="irABuscarExamenes()">Buscar Examen</button>
       </div>
 
       <div class="card">
         <h3>Agregar examen</h3>
         <p>Registra nuevos exámenes asociados a los laboratorios.</p>
-        <button>Agregar</button>
+<!-- Botón para ir a Agregar Examen -->
+<button type="button" (click)="irAAgregarExamen()">Agregar Examen</button>
       </div>
     </div>
   <H2 class="roles-section">Vista Admin</H2>
@@ -54,7 +55,7 @@
       <div class="card">
         <h3>Agregar laboratorio</h3>
         <p>Registra nuevos laboratorios en el sistema.</p>
-        <button>Agregar</button>
+        <button type="button"(click)="irAAgregarLaboratorio()">Agregar</button>
       </div>
     </div>
 

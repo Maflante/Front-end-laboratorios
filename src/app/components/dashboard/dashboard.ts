@@ -85,5 +85,28 @@ export class DashboardComponent implements OnInit {
     } else {
       alert('Acceso denegado: solo administradores pueden gestionar usuarios.');
     }
+    
   }
+    irABuscarExamenes() {    
+      if (this.isAdmin()) {
+    this.router.navigate(['/examenes/buscar']);
+        } else {
+      alert('Acceso denegado: solo administradores pueden gestionar usuarios.');
+    }
+  }
+    irAAgregarExamen() {
+            if (this.isAdmin()) {
+    this.router.navigate(['/examenes/agregar']);
+            } else {
+      alert('Acceso denegado: solo administradores pueden gestionar usuarios.');
+    }
+  }
+  irAAgregarLaboratorio() {
+            if (this.isAdmin()) {
+    this.router.navigate(['/examenes/laboratorio']);
+            } else {
+      alert('Acceso denegado: solo administradores pueden gestionar usuarios.');
+    }
+  }
+
 }
